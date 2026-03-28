@@ -1,0 +1,567 @@
+:root {
+  --bg: #12071f;
+  --bg-elevated: rgba(36, 16, 60, 0.82);
+  --bg-panel: rgba(58, 30, 92, 0.72);
+  --line: rgba(208, 175, 255, 0.16);
+  --text: #f6efff;
+  --muted: #c7b8df;
+  --primary: #b86cff;
+  --primary-strong: #8c38de;
+  --secondary: #f24ec6;
+  --highlight: #dbb6ff;
+  --shadow: 0 30px 80px rgba(10, 3, 20, 0.45);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(201, 117, 255, 0.28), transparent 30%),
+    radial-gradient(circle at 85% 15%, rgba(119, 63, 255, 0.24), transparent 26%),
+    linear-gradient(180deg, #170726 0%, #12071f 45%, #0c0415 100%);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-glow {
+  position: fixed;
+  z-index: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.page-glow-left {
+  top: 140px;
+  left: -140px;
+  background: rgba(163, 89, 255, 0.42);
+}
+
+.page-glow-right {
+  top: 420px;
+  right: -120px;
+  background: rgba(242, 78, 198, 0.24);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 28px;
+  backdrop-filter: blur(18px);
+  background: rgba(18, 7, 31, 0.62);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.brandmark {
+  font-family: "Bahnschrift", "Aptos Display", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: var(--muted);
+}
+
+.topnav a:hover {
+  color: var(--text);
+}
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 30px 0 72px;
+}
+
+.hero,
+.story-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.hero {
+  min-height: calc(100vh - 120px);
+  padding: 32px 0 24px;
+}
+
+.hero-copy,
+.hero-card,
+.story-card,
+.story-stack,
+.benefit-card,
+.product-card,
+.contact-card,
+.status-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy,
+.hero-card,
+.story-card {
+  border-radius: var(--radius-xl);
+}
+
+.hero-copy {
+  padding: 42px;
+}
+
+.hero-card {
+  padding: 32px;
+  align-self: end;
+  background:
+    linear-gradient(180deg, rgba(93, 48, 145, 0.92) 0%, rgba(47, 18, 84, 0.95) 100%);
+}
+
+.eyebrow,
+.badge,
+.product-badge,
+.benefit-index {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow,
+.badge,
+.product-badge {
+  padding: 10px 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  background: rgba(216, 182, 255, 0.1);
+  color: var(--highlight);
+}
+
+.hero h1,
+.section-heading h2,
+.story-card h2 {
+  margin: 0;
+  font-family: "Bahnschrift", "Aptos Display", sans-serif;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  font-size: clamp(3.4rem, 7vw, 6.8rem);
+}
+
+.hero-text,
+.section-heading p,
+.story-card p,
+.benefit-card p,
+.contact-card span,
+.product-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero-text {
+  max-width: 58ch;
+  margin: 22px 0 0;
+  font-size: 1.08rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.primary-button,
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.primary-button {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  color: #fff;
+}
+
+.ghost-button {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.primary-button:hover,
+.ghost-button:hover {
+  transform: translateY(-1px);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.hero-metrics article,
+.story-stack article {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hero-metrics strong,
+.story-stack strong,
+.product-footer strong,
+.contact-card strong,
+.hero-card-grid strong {
+  display: block;
+  font-family: "Bahnschrift", "Aptos Display", sans-serif;
+}
+
+.hero-metrics strong {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.hero-metrics span,
+.hero-card-grid span,
+.story-stack span {
+  color: var(--muted);
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.hero-card h2 {
+  margin: 18px 0 14px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.hero-card p {
+  margin: 0;
+  color: #e8d8ff;
+  line-height: 1.7;
+}
+
+.hero-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.hero-card-grid div {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-card-grid strong {
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+.ticker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 8px 0 72px;
+}
+
+.ticker span {
+  padding: 18px 20px;
+  border-radius: 999px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  color: var(--highlight);
+}
+
+.products-section,
+.benefits-section,
+.contact-section {
+  padding: 34px 0;
+}
+
+.section-heading {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-heading.narrow {
+  max-width: 760px;
+}
+
+.section-heading h2 {
+  font-size: clamp(2.1rem, 4vw, 4rem);
+}
+
+.section-heading p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.status-panel {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+}
+
+.status-panel-error {
+  border-color: rgba(255, 117, 168, 0.3);
+  color: #ffd8e7;
+}
+
+.product-grid,
+.benefit-grid,
+.contact-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.product-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-card {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.product-image-wrap {
+  position: relative;
+  aspect-ratio: 16 / 11;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: rgba(18, 7, 31, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+.product-body {
+  padding: 24px;
+}
+
+.product-meta,
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.product-meta {
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--highlight);
+}
+
+.product-card h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-family: "Bahnschrift", "Aptos Display", sans-serif;
+}
+
+.product-card p {
+  min-height: 84px;
+  margin: 14px 0 18px;
+}
+
+.product-footer strong {
+  font-size: 1.35rem;
+}
+
+.tone-violet .product-body {
+  background: linear-gradient(180deg, rgba(80, 40, 126, 0.2), transparent);
+}
+
+.tone-orchid .product-body {
+  background: linear-gradient(180deg, rgba(149, 52, 131, 0.18), transparent);
+}
+
+.tone-plum .product-body {
+  background: linear-gradient(180deg, rgba(110, 51, 149, 0.18), transparent);
+}
+
+.tone-iris .product-body {
+  background: linear-gradient(180deg, rgba(74, 79, 183, 0.18), transparent);
+}
+
+.benefit-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.benefit-card,
+.contact-card {
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.benefit-index {
+  padding: 10px 12px;
+  background: rgba(184, 108, 255, 0.14);
+  color: var(--highlight);
+  font-weight: 700;
+}
+
+.benefit-card h3 {
+  margin: 18px 0 10px;
+  font-size: 1.4rem;
+}
+
+.story-section {
+  padding: 34px 0;
+}
+
+.story-card,
+.story-stack {
+  padding: 32px;
+}
+
+.story-stack {
+  display: grid;
+  gap: 16px;
+  border-radius: var(--radius-xl);
+}
+
+.story-card p {
+  max-width: 58ch;
+  margin-top: 16px;
+}
+
+.contact-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.contact-card strong {
+  margin-top: 10px;
+  font-size: 1.4rem;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .story-section,
+  .product-grid,
+  .benefit-grid,
+  .contact-grid,
+  .ticker {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-copy,
+  .hero-card,
+  .story-card,
+  .story-stack {
+    padding: 24px;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-shell {
+    width: min(100% - 20px, 1180px);
+  }
+
+  .hero-copy,
+  .hero-card,
+  .benefit-card,
+  .product-body,
+  .story-card,
+  .story-stack,
+  .contact-card {
+    padding: 20px;
+  }
+
+  .hero-card-grid,
+  .product-footer,
+  .product-meta {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+}
